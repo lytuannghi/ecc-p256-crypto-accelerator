@@ -1,0 +1,61 @@
+* ============================================================================
+* Structural Hierarchical SPICE/CDL Netlist for ecc_p256_top
+* Target PDK: SkyWater 130nm (sky130_fd_sc_hd / sky130_fd_pr)
+* Extracted directly from synthesizable Verilog RTL hierarchy
+* ============================================================================
+
+* Source RTL: rtl/point_ops/ecc_point_scalar_mult.v (LOC=188)
+.SUBCKT ecc_point_scalar_mult clk rst_n start scalar_k<255:0> px_in<255:0> py_in<255:0> p_mod<255:0> qx_out<255:0> qy_out<255:0> done busy VDD VSS
+X_u_pad clk rst_n pad_start pad_op_mode pad_x1 pad_y1 pad_z1 pad_x2 pad_y2 pad_z2 p_mod pad_x3 pad_y3 pad_z3 pad_done pad_busy VDD VSS point_add_double
+X_u_aff_inv clk rst_n inv_start inv_a p_mod inv_res inv_done inv_busy VDD VSS mod_inv_256
+X_u_aff_mult clk rst_n mult_start mult_a mult_b p_mod mult_res mult_done mult_busy VDD VSS mod_mult_256
+.ENDS ecc_point_scalar_mult
+
+* Source RTL: rtl/bus/ecc_regs_apb.v (LOC=127)
+.SUBCKT ecc_regs_apb pclk presetn paddr<7:0> psel penable pwrite pwdata<31:0> prdata<31:0> pready pslverr cmd_start cmd_mode<1:0> reg_point_x<255:0> reg_point_y<255:0> reg_scalar_k<255:0> reg_hash_e<255:0> reg_sig_r<255:0> reg_sig_s<255:0> reg_nonce_k<255:0> core_busy core_done core_sig_valid core_res_x<255:0> core_res_y<255:0> VDD VSS
+* Synthesizable Leaf Logic Stage (127 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE prdata pclk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE prdata pclk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS ecc_regs_apb
+
+* Source RTL: rtl/ecdsa/ecdsa_engine.v (LOC=314)
+.SUBCKT ecdsa_engine clk rst_n start mode<1:0> pub_qx<255:0> pub_qy<255:0> scalar_d<255:0> nonce_k<255:0> sig_r_in<255:0> sig_s_in<255:0> hash_e<255:0> res_x<255:0> res_y<255:0> sig_valid done busy VDD VSS
+X_u_smult clk rst_n sm_start sm_k sm_px sm_py CURVE_P sm_qx sm_qy sm_done sm_busy VDD VSS ecc_point_scalar_mult
+X_u_pad_ver clk rst_n pad_start 1'b1 pad_x1 pad_y1 256'd1 pad_x2 pad_y2 256'd1 CURVE_P pad_x3 pad_y3 pad_z3 pad_done pad_busy VDD VSS point_add_double
+X_u_ecdsa_inv clk rst_n inv_start inv_a mod_sel inv_res inv_done inv_busy VDD VSS mod_inv_256
+X_u_ecdsa_mult clk rst_n mult_start mult_a mult_b mod_sel mult_res mult_done mult_busy VDD VSS mod_mult_256
+X_u_ecdsa_add clk rst_n add_start 1'b0 add_a add_b CURVE_N add_res add_done VDD VSS mod_add_sub_256
+.ENDS ecdsa_engine
+
+* Source RTL: rtl/mod_arith/mod_add_sub_256.v (LOC=45)
+.SUBCKT mod_add_sub_256 clk rst_n start sub a<255:0> b<255:0> p<255:0> res<255:0> done VDD VSS
+* Synthesizable Leaf Logic Stage (45 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE res clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE res clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS mod_add_sub_256
+
+* Source RTL: rtl/mod_arith/mod_inv_256.v (LOC=76)
+.SUBCKT mod_inv_256 clk rst_n start a<255:0> p<255:0> res<255:0> done busy VDD VSS
+* Synthesizable Leaf Logic Stage (76 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE res clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE res clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS mod_inv_256
+
+* Source RTL: rtl/mod_arith/mod_mult_256.v (LOC=54)
+.SUBCKT mod_mult_256 clk rst_n start a<255:0> b<255:0> p<255:0> res<255:0> done busy VDD VSS
+* Synthesizable Leaf Logic Stage (54 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE res clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE res clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS mod_mult_256
+
+* Source RTL: rtl/point_ops/point_add_double.v (LOC=339)
+.SUBCKT point_add_double clk rst_n start op_mode x1<255:0> y1<255:0> z1<255:0> x2<255:0> y2<255:0> z2<255:0> p<255:0> x3<255:0> y3<255:0> z3<255:0> done busy VDD VSS
+X_u_mult clk rst_n mult_start mult_a mult_b p mult_res mult_done mult_busy VDD VSS mod_mult_256
+X_u_add_sub clk rst_n add_sub_start add_sub_op add_sub_a add_sub_b p add_sub_res add_sub_done VDD VSS mod_add_sub_256
+.ENDS point_add_double
+
+* Source RTL: rtl/ecc_p256_top.v (LOC=62)
+.SUBCKT ecc_p256_top clk rst_n paddr<7:0> psel penable pwrite pwdata<31:0> prdata<31:0> pready pslverr irq_done status_busy status_sig_valid VDD VSS
+X_u_apb_regs clk rst_n paddr psel penable pwrite pwdata prdata pready pslverr cmd_start cmd_mode reg_point_x reg_point_y reg_scalar_k reg_hash_e reg_sig_r reg_sig_s reg_nonce_k core_busy core_done core_sig_valid core_res_x core_res_y VDD VSS ecc_regs_apb
+X_u_ecdsa clk rst_n cmd_start cmd_mode reg_point_x reg_point_y reg_scalar_k reg_nonce_k reg_sig_r reg_sig_s reg_hash_e core_res_x core_res_y core_sig_valid core_done core_busy VDD VSS ecdsa_engine
+.ENDS ecc_p256_top

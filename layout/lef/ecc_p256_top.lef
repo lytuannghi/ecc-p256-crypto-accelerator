@@ -1,0 +1,195 @@
+VERSION 5.8 ;
+BUSBITCHARS "[]" ;
+DIVIDERCHAR "/" ;
+# Technology: SkyWater 130nm (1 DBU = 1 nm)
+
+MACRO ecc_p256_top
+  CLASS BLOCK ;
+  ORIGIN 0.000 0.000 ;
+  SIZE 530.000 BY 530.000 ;
+  SYMMETRY X Y R90 ;
+  PIN clk
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 92.300 19.000 95.300 24.000 ;
+    END
+  END clk
+  PIN rst_n
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 177.900 19.000 180.900 24.000 ;
+    END
+  END rst_n
+  PIN paddr
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 263.500 19.000 266.500 24.000 ;
+    END
+  END paddr
+  PIN psel
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 349.100 19.000 352.100 24.000 ;
+    END
+  END psel
+  PIN penable
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 434.700 19.000 437.700 24.000 ;
+    END
+  END penable
+  PIN pwrite
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 92.300 506.000 95.300 511.000 ;
+    END
+  END pwrite
+  PIN pwdata
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 177.900 506.000 180.900 511.000 ;
+    END
+  END pwdata
+  PIN prdata
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 263.500 506.000 266.500 511.000 ;
+    END
+  END prdata
+  PIN pready
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 349.100 506.000 352.100 511.000 ;
+    END
+  END pready
+  PIN pslverr
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 434.700 506.000 437.700 511.000 ;
+    END
+  END pslverr
+  PIN irq_done
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 92.300 24.000 95.300 ;
+    END
+  END irq_done
+  PIN status_busy
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 177.900 24.000 180.900 ;
+    END
+  END status_busy
+  PIN status_sig_valid
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 263.500 24.000 266.500 ;
+    END
+  END status_sig_valid
+  PIN NC_PAD_13
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 349.100 24.000 352.100 ;
+    END
+  END NC_PAD_13
+  PIN NC_PAD_14
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 434.700 24.000 437.700 ;
+    END
+  END NC_PAD_14
+  PIN NC_PAD_15
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 506.000 92.300 511.000 95.300 ;
+    END
+  END NC_PAD_15
+  PIN NC_PAD_16
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 506.000 177.900 511.000 180.900 ;
+    END
+  END NC_PAD_16
+  PIN NC_PAD_17
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 506.000 263.500 511.000 266.500 ;
+    END
+  END NC_PAD_17
+  PIN NC_PAD_18
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 506.000 349.100 511.000 352.100 ;
+    END
+  END NC_PAD_18
+  PIN NC_PAD_19
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 506.000 434.700 511.000 437.700 ;
+    END
+  END NC_PAD_19
+  PIN VDD
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER met5 ;
+      RECT 26.000 26.000 504.000 31.000 ;
+    END
+  END VDD
+  PIN VSS
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER met5 ;
+      RECT 26.000 34.000 504.000 39.000 ;
+    END
+  END VSS
+  OBS
+    LAYER met4 ;
+      RECT 26.000 26.000 504.000 504.000 ;
+    LAYER met5 ;
+      RECT 26.000 26.000 504.000 504.000 ;
+  END
+END ecc_p256_top
+
+END LIBRARY
